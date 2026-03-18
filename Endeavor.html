@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endeavors — By Connor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #e4e2dd;
+    --red: #db3f1d;
+    --dark: #1a1a18;
+    --gray: #7a7872;
+    --light: #f5f3ef;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    opacity: 0;
+    transform: scale(0.85);
+    animation: heroIn 1.2s cubic-bezier(.22,1,.36,1) 0.3s forwards;
+  }
+
+  @keyframes heroIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .dragon-svg {
+    width: min(340px, 72vw);
+    filter: drop-shadow(6px 8px 0px #9a9690);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; }
+  }
+
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: var(--gray);
+    position: relative;
+    animation: scrollPulse 2s ease-in-out infinite 2s;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── NAME REVEAL ── */
+  #name-reveal {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .big-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 18vw, 200px);
+    color: var(--red);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .big-name.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .byline {
+    margin-top: 1.5rem;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gray);
+    text-transform: uppercase;
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+  }
+
+  .byline.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tagline {
+    margin-top: 2.5rem;
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--dark);
+    font-weight: 300;
+    max-width: 420px;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
+  }
+
+  .tagline.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 1px;
+    height: 80px;
+    background: var(--gray);
+    opacity: 0.3;
+    margin: 3rem auto;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 4rem 2rem 6rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: rgba(26,26,24,0.1);
+    border: 1px solid rgba(26,26,24,0.1);
+  }
+
+  .service-item {
+    background: var(--bg);
+    padding: 2rem 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, background 0.2s ease;
+  }
+
+  .service-item:hover {
+    background: var(--light);
+  }
+
+  .service-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .service-item:nth-child(1) { transition-delay: 0.1s; }
+  .service-item:nth-child(2) { transition-delay: 0.2s; }
+  .service-item:nth-child(3) { transition-delay: 0.3s; }
+  .service-item:nth-child(4) { transition-delay: 0.4s; }
+
+  .service-icon {
+    font-size: 24px;
+    margin-bottom: 0.75rem;
+    color: var(--red);
+  }
+
+  .service-name {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── BOOKING ── */
+  #booking {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  #booking::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .booking-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .booking-eyebrow.visible { opacity: 1; }
+
+  .booking-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 100px);
+    color: var(--bg);
+    line-height: 1;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+  }
+
+  .booking-heading.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .booking-sub {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 3rem;
+    max-width: 380px;
+    line-height: 1.8;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.4s;
+  }
+
+  .booking-sub.visible { opacity: 1; }
+
+  /* Contact card */
+  .contact-card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(228,226,221,0.15);
+    border-radius: 2px;
+    padding: 2.5rem 3rem;
+    max-width: 420px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
+  }
+
+  .contact-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 0.5px solid rgba(228,226,221,0.08);
+  }
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .contact-value {
+    font-size: 13px;
+    color: var(--bg);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  .contact-value a {
+    color: var(--red);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .contact-value a:hover { opacity: 0.7; }
+
+  /* CTA Button */
+  .cta-btn {
+    margin-top: 2.5rem;
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: var(--red);
+    color: var(--bg);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.7s, background 0.2s ease, transform 0.1s ease;
+  }
+
+  .cta-btn.visible { opacity: 1; }
+  .cta-btn:hover { background: #c2361a; }
+  .cta-btn:active { transform: scale(0.98); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 2rem;
+    text-align: center;
+    border-top: 0.5px solid rgba(228,226,221,0.08);
+  }
+
+  footer p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  footer span { color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- ── HERO: Logo only ── -->
+<section id="hero">
+  <div class="logo-wrap">
+    <!-- Dragon SVG recreated from the logo images -->
+    <svg class="dragon-svg" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shadow layer -->
+      <g transform="translate(10,12)" opacity="0.45">
+        <path d="M200 340 C100 340 30 270 30 180 C30 130 55 90 90 65 L105 80 C75 102 55 138 55 180 C55 256 120 315 200 315 C248 315 290 293 318 258 L290 240 L340 220 L330 272 L305 255 C273 296 239 315 200 315 Z" fill="#6b6b65"/>
+        <path d="M200 45 C230 45 258 53 282 68 L270 88 C250 76 226 70 200 70 C168 70 140 80 118 98 L100 80 C126 58 162 45 200 45 Z" fill="#6b6b65"/>
+        <!-- Dragon head -->
+        <ellipse cx="310" cy="115" rx="65" ry="52" fill="#6b6b65"/>
+        <path d="M340 70 L360 45 L368 68 L355 72 Z" fill="#6b6b65"/>
+        <path d="M358 80 L382 60 L386 84 L370 86 Z" fill="#6b6b65"/>
+        <path d="M365 95 L392 82 L392 106 L374 105 Z" fill="#6b6b65"/>
+        <!-- Arrow tail -->
+        <path d="M55 180 C40 180 28 168 28 153 C28 138 40 126 55 126 L55 100 L30 128 L8 128 L42 90 L76 128 L55 128 Z" fill="#6b6b65"/>
+        <!-- Wing -->
+        <path d="M155 130 L120 85 L145 90 L135 60 L165 95 L155 100 L180 125 Z" fill="#6b6b65"/>
+        <!-- Body detail -->
+        <ellipse cx="170" cy="185" rx="38" ry="48" fill="#6b6b65"/>
+      </g>
+
+      <!-- Main red dragon -->
+      <!-- Curved body/tail -->
+      <path d="M200 330 C100 330 25 258 25 168 C25 118 50 78 88 54 L103 70 C70 92 50 128 50 168 C50 244 118 305 200 305 C250 305 294 282 322 244 L294 228 L344 206 L334 260 L308 244 C275 288 240 305 200 305 Z" fill="#db3f1d"/>
+      <!-- Neck/upper body -->
+      <path d="M200 38 C232 38 260 46 285 62 L272 84 C252 71 228 64 200 64 C166 64 138 75 116 94 L98 76 C126 53 162 38 200 38 Z" fill="#db3f1d"/>
+      <!-- Dragon head -->
+      <ellipse cx="308" cy="108" rx="65" ry="52" fill="#db3f1d"/>
+      <!-- Horns/spikes -->
+      <path d="M338 63 L358 38 L366 61 L352 65 Z" fill="#db3f1d"/>
+      <path d="M356 73 L380 53 L384 77 L368 79 Z" fill="#db3f1d"/>
+      <path d="M362 88 L390 76 L390 100 L372 99 Z" fill="#db3f1d"/>
+      <!-- Eye -->
+      <circle cx="330" cy="102" r="7" fill="#e4e2dd"/>
+      <circle cx="332" cy="101" r="4" fill="#1a1a18"/>
+      <!-- Mouth hint -->
+      <path d="M348 122 C355 128 360 125 362 120" fill="none" stroke="#c03518" stroke-width="3" stroke-linecap="round"/>
+      <!-- Arrow tail tip -->
+      <path d="M50 168 C35 168 23 156 23 141 C23 126 35 114 50 114 L50 88 L25 116 L3 116 L38 78 L73 116 L50 116 Z" fill="#db3f1d"/>
+      <!-- Wing -->
+      <path d="M152 122 L116 76 L142 82 L131 52 L162 88 L152 96 L178 118 Z" fill="#db3f1d"/>
+      <!-- Body center -->
+      <ellipse cx="168" cy="178" rx="38" ry="48" fill="#db3f1d"/>
+      <!-- Belly scales hint -->
+      <path d="M155 158 C155 158 168 168 180 158" fill="none" stroke="#c03518" stroke-width="2" stroke-linecap="round"/>
+      <path d="M152 174 C152 174 168 186 184 174" fill="none" stroke="#c03518" stroke-width="2" stroke-linecap="round"/>
+      <path d="M155 190 C155 190 168 200 180 190" fill="none" stroke="#c03518" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── NAME REVEAL ── -->
+<section id="name-reveal">
+  <div class="big-name" data-reveal>ENDEAVORS</div>
+  <div class="byline" data-reveal>By Connor &nbsp;·&nbsp; Halifax &nbsp;·&nbsp; 2026</div>
+  <div class="tagline" data-reveal>Photography, creative services, events &amp; more — built from the ground up, one endeavor at a time.</div>
+  <div class="divider"></div>
+
+  <!-- Services -->
+  <div id="services" style="padding: 0; width: 100%; max-width: 800px;">
+    <div class="services-grid">
+      <div class="service-item" data-reveal>
+        <div class="service-icon">&#9632;</div>
+        <div class="service-name">Photography</div>
+        <div class="service-desc">Portraits, events, lifestyle & commercial shoots.</div>
+      </div>
+      <div class="service-item" data-reveal>
+        <div class="service-icon">&#9632;</div>
+        <div class="service-name">Events</div>
+        <div class="service-desc">Full coverage from setup to the last dance.</div>
+      </div>
+      <div class="service-item" data-reveal>
+        <div class="service-icon">&#9632;</div>
+        <div class="service-name">Creative</div>
+        <div class="service-desc">Branding, content creation & visual direction.</div>
+      </div>
+      <div class="service-item" data-reveal>
+        <div class="service-icon">&#9632;</div>
+        <div class="service-name">Services</div>
+        <div class="service-desc">Handyman, odd jobs & general contracting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="booking">
+  <div class="booking-eyebrow" data-reveal>Let's work together</div>
+  <div class="booking-heading" data-reveal>Book a Session</div>
+  <div class="booking-sub" data-reveal>Based in Halifax, Nova Scotia. Available for local and travel shoots.</div>
+
+  <div class="contact-card" data-reveal>
+    <div class="contact-row">
+      <span class="contact-label">Email</span>
+      <span class="contact-value"><a href="mailto:hello@endeavors.ca">hello@endeavors.ca</a></span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Instagram</span>
+      <span class="contact-value"><a href="#">@con.clipz</a></span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Location</span>
+      <span class="contact-value">Halifax, NS</span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Available</span>
+      <span class="contact-value">Weekdays & Weekends</span>
+    </div>
+  </div>
+
+  <a href="mailto:hello@endeavors.ca" class="cta-btn" data-reveal>Get in Touch</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 <span>Endeavors</span> by Connor &nbsp;·&nbsp; Halifax, Nova Scotia</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('[data-reveal]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
